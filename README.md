@@ -43,6 +43,16 @@
 
 [分组 CSV](demo/scores.csv) · [样本设计和固定参数](experiments/configs/A2.json) · [配准实现](backend/app/vision/registration.py) · [算法与限制](docs/MODEL_CARD.md)
 
+## 只能复核两个焊点，补拍会选得更准吗？
+
+另一个小实验[第二束光](https://damocles1-study.github.io/microsight/second-light/#board-02)把复核名额固定下来。看第 02 块，03 与 04 在正光里都得 87 分。换侧光，两处暗纹就分开了。
+
+[![第二束光在第 02 块找回了 04 号焊点，右侧对照三种选点策略](docs/screenshots/second-light.png)](https://damocles1-study.github.io/microsight/second-light/#board-02)
+
+点开[第 07 块](https://damocles1-study.github.io/microsight/second-light/#board-07)，侧光反而让 01 号漏检。32 块合成板中，平局才补拍的做法救回 10 块，又在 2 块上新增漏检。
+
+这里用 CPU 从合成灰度图计算分数，支持 WebGL 2 的浏览器还可逐点复算。这个小实验与 A1、A2 的配准对照分开运行，原离线回放包不含此页。[看成本假设与复验方法](second-light/README.md)
+
 ## 放大一个孔，再看一次测量
 
 ![几何实验室的六孔阵列，比较圆拟合和椭圆拟合](docs/screenshots/lab.png)
