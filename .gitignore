@@ -1,0 +1,16 @@
+.DS_Store
+.venv
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules
+dist/
+.env*
+/references/
+/design/
+/data/
+*.log
+*.sqlite*
+*.key
+*.pem
+*.zip

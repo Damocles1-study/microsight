@@ -1,0 +1,20 @@
+{
+  "name": "microsight-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "e2e": "node tests/studio.mjs"
+  },
+  "dependencies": {"react": "19.2.4", "react-dom": "19.2.4"},
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "playwright-core": "^1.56.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

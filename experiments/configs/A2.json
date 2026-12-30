@@ -1,0 +1,18 @@
+{
+  "experiment": "A2-local-01",
+  "generator": "synthetic-traces-1",
+  "groups": {"dev": [3101, 3102], "test": [4101, 4102, 4103, 4104]},
+  "cases": ["clean", "pair", "faint", "glare"],
+  "conditions": {
+    "aligned": {},
+    "shift": {"dx": 7, "dy": -5},
+    "rotation": {"degrees": 2},
+    "brightness": {"offset": 24},
+    "noise6": {"sigma": 6},
+    "noise16": {"sigma": 16}
+  },
+  "iou": 0.5,
+  "baseline": {"threshold": 35, "kernel": 3, "min_area": 12},
+  "dev_only": {"threshold17": {"threshold": 17}, "kernel1": {"kernel": 1}},
+  "registration": {"min_response": 0.2, "max_shift": 24, "residual_threshold": 60, "max_fraction": 0.015}
+}

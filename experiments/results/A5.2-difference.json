@@ -1,0 +1,46 @@
+{
+  "source_type": "synthetic",
+  "generator": "pcb-pair-2",
+  "seed": 2401,
+  "engine_version": "absdiff-1.0",
+  "config": {
+    "threshold": 35,
+    "kernel": 3,
+    "min_area": 12
+  },
+  "verdict": "NG",
+  "reason": null,
+  "defects": [
+    {
+      "bbox": [
+        119,
+        198,
+        135,
+        211
+      ],
+      "area_px": 208,
+      "direction": "darker",
+      "score": 129.163,
+      "score_type": "mean_absdiff_gray_0_255",
+      "label": "suspected defect"
+    },
+    {
+      "bbox": [
+        422,
+        445,
+        434,
+        466
+      ],
+      "area_px": 252,
+      "direction": "brighter",
+      "score": 128.861,
+      "score_type": "mean_absdiff_gray_0_255",
+      "label": "suspected defect"
+    }
+  ],
+  "sha256": {
+    "reference": "16c6cfb4c56bc55d72dd2fca5eaa4c5021b2c8bff5414b92c530f57078715209",
+    "sample": "46fdfa932f65bf9af9a78786ace58b1700087be817c52858fdbcd7484ec7097e",
+    "diff": "b86e6194a0b1e5fd768f19ff68e3518e417ba5940e15ec63f72fc077cd40983b"
+  }
+}

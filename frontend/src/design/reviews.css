@@ -1,0 +1,32 @@
+.reviews { padding:16px 20px; font-size:13px; overflow-wrap:anywhere }
+.reviews h2 span { margin-left:auto; font-size:12px; color:var(--sub); font-weight:400 }
+.latest,.prior { margin-top:10px; line-height:1.55 }
+.latest { border-left:3px solid var(--border); padding-left:9px }
+.latest.pending { border-color:var(--review) }
+.latest.accept { border-color:var(--green) }
+.latest.reject { border-color:var(--danger) }
+.latest div,.prior div { white-space:pre-wrap }
+.reviews time { display:block; font:12px/1.8 var(--mono); color:var(--sub) }
+.reviews details { padding:0; border:0; margin:4px 0 0 }
+.reviews legend { padding:0; color:var(--sub); font-size:12px }
+.reviews form { margin-top:12px }
+.choices { display:flex; gap:6px; margin:6px 0 8px }
+.choices button { flex:1; font-size:13px; border:1px solid var(--border); gap:2px; padding:0 2px }
+.choices button[aria-pressed=true] { color:var(--surface); background:var(--green); border-color:var(--green) }
+.choices svg { width:14px }
+.reviews textarea {
+  display:block; width:100%; border-radius:5px; padding:6px 8px; resize:vertical; min-height:48px;
+  color:var(--text); background:var(--surface); border:1px solid var(--border); font:inherit
+}
+.reviews textarea:focus-visible { outline:2px solid var(--green); outline-offset:1px }
+.reviews textarea::placeholder { color:var(--sub) }
+.reviews .refresh { margin-top:8px; min-height:34px; background:var(--green); color:var(--surface) }
+.reviews .refresh:disabled { background:var(--bg); color:var(--sub); cursor:not-allowed }
+.reviews .refresh:hover:enabled { background:var(--text) }
+@media(pointer:coarse) { .reviews .refresh { min-height:44px } }
+.reports { padding:16px 20px; font-size:12px; color:var(--green) }
+.reports h2 { color:var(--text) }
+.reports .choices { margin-top:10px }
+.reports button:disabled { color:var(--sub); background:var(--bg) }
+.reports small { margin-top:0 }
+.reports .draft { color:var(--review) }

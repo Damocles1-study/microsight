@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'self' file:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>微鉴 / 同一块板的两种判断</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172c31;font:16px/1.6 -apple-system,"PingFang SC",sans-serif}main{max-width:1160px;margin:auto;padding:26px 4% 40px}header,.row,nav,.ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #bfcac7;padding-bottom:12px}strong{color:#086861}small,.sub,footer{font-size:14px;color:#466268}header b{letter-spacing:2px}h1{font-size:clamp(23px,3vw,36px);line-height:1.2;margin:21px 0 10px}p{margin:8px 0 16px}button,select{font:inherit;font-size:15px;color:inherit;background:#fff;border:1px solid #c1ccc8;border-radius:6px;cursor:pointer;padding:7px 13px}button:hover{border-color:#07665e}button[aria-pressed=true],#save{background:#075e58;color:white;border-color:#075e58}nav,.ctrl{justify-content:flex-start;gap:7px}nav{margin:18px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}article{border-radius:10px;background:#13292f;color:#f6faf8;overflow:hidden}article .row{padding:11px 16px}article .row:last-child{color:#def8ef;font-size:15px;justify-content:flex-start;gap:18px}canvas{display:block;width:100%;background:#252525}em{font-style:normal;color:#ffcb72;font-weight:600}label{font-size:14px}aside{padding:13px 18px;border-left:4px solid #16746d;background:#e3ede8;margin:14px 0}details{margin:20px 0;border-block:1px solid #c1ccc8;padding:12px 0}summary{cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;text-align:right;border-bottom:1px solid #d0d8d6}td:first-child,th:first-child{text-align:left}#info{min-height:1.6em}input{accent-color:#075e58}footer{margin-top:20px}.figurekey{font-family:monospace;font-size:14px} @media(max-width:700px){main{padding:15px 4%}section{grid-template-columns:1fr}button,select{font-size:14px;padding:6px 8px}table{font-size:13px}article .row{padding:8px 10px}nav{gap:5px}}
+a{color:#006558;text-underline-offset:4px} @media(max-width:480px){main{padding-top:14px}nav{gap:6px}nav button{font-size:14px;padding:7px 9px}table{font-size:13px}}
+</style>
+<main><noscript>需要 JavaScript 才能切换静态实验记录。</noscript><header><b>微鉴　/　PCB 图像对照实验</b><small>合成样本　·　OpenCV 结果回放　·　<a href="https://github.com/Damocles1-study/microsight">本机工作台 ↗</a></small></header>
+<nav id="nav"></nav><h1 id="q"></h1><p id="desc"></p>
+<div class="row"><div class="ctrl" id="modes"></div><label><input id="truth" type="checkbox" checked> 显示标注（青色虚线）</label></div>
+<section id="pair"></section>
+<div class="row sub"><span id="id" class="figurekey"></span><span>橙色实线为预测框。局部视图仅裁剪显示，计数按整图。</span></div>
+<aside id="info" aria-live="polite"></aside>
+<div class="row"><div class="ctrl"><label for="choice">我的复核意见</label><select id="choice"><option>待复核</option><option>接受第二组原判</option><option>驳回第二组原判</option><option>建议重新采图</option></select><button id="save">导出复核 JSON</button></div><small>意见只在本页暂存，不会改写原判。</small></div>
+<details><summary>查看全部 96 对测试图的统计与计分规则</summary>
+<table><thead><tr><th>方法与范围</th><th>命中</th><th>误报框</th><th>漏检</th><th>待复核图对</th></tr></thead><tbody>
+<tr><td>直接差分 / 全部</td><td>36</td><td>1,365</td><td>36</td><td>9 / 96</td></tr>
+<tr><td>配准流程 / 全部</td><td>40</td><td>20</td><td>32</td><td>25 / 96</td></tr>
+<tr><td>直接差分 / 平移</td><td>0</td><td>540</td><td>12</td><td>0 / 16</td></tr>
+<tr><td>配准流程 / 平移</td><td>8</td><td>4</td><td>4</td><td>0 / 16</td></tr>
+<tr><td>配准流程 / 旋转</td><td>0</td><td>0</td><td>12</td><td>16 / 16</td></tr>
+</tbody></table>
+<p>测试集用 4 个模板种子，每个组合 4 类内容和 6 种成像条件，共 72 个标注目标。框按交并比 IoU ≥ 0.5 一对一匹配。拒判时没有预测框，未匹配的标注仍计漏检。误报框数与误判板数是两种统计。各子组已包含在全部结果中。</p>
+<p>默认灰度差阈值为 35，形态学核为 3 × 3，最小面积为 12 px²。配准流程先用相位相关估算整像素平移，只在有效重叠区做差分，配准质量不足时转交复核。低阈值试验只用另两个模板种子组成的开发集。</p></details>
+<footer><a href="demo/scores.csv" download>下载按条件分组的 CSV</a>　·　原图 640 × 640 px，源自微鉴 A2 合成实验。图像与预测由本机 Python / OpenCV 预先复算，浏览器可切换图层、叠加标注并导出本页复核意见。未接入相机，未用产线图像或标定数据。OK 表示流程未报疑点，NG 表示发现疑点，REVIEW 表示需复核。</footer></main>
+<script src="demo/cases.js"></script>
+<script src="demo/replay.js"></script>
+</html>

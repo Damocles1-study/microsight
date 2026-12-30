@@ -1,0 +1,77 @@
+{
+  "id": "cbb9d8c36aea4bbf805cfb7fe0bfffb8",
+  "created_at": "2026-12-15T10:39:10.367336Z",
+  "engine_version": "absdiff-1.0",
+  "source_type": "synthetic",
+  "declared_seed": 2401,
+  "sha256": {
+    "reference": "16c6cfb4c56bc55d72dd2fca5eaa4c5021b2c8bff5414b92c530f57078715209",
+    "sample": "46fdfa932f65bf9af9a78786ace58b1700087be817c52858fdbcd7484ec7097e"
+  },
+  "width": 640,
+  "height": 640,
+  "coordinates": "sample px, top-left, x right y down, xyxy half-open",
+  "registration": "none",
+  "sample_to_reference": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "config": {
+    "threshold": 35,
+    "kernel": 3,
+    "min_area": 12
+  },
+  "verdict": "NG",
+  "reason": null,
+  "defects": [
+    {
+      "bbox": [
+        119,
+        198,
+        135,
+        211
+      ],
+      "area_px": 208,
+      "direction": "darker",
+      "score": 129.163,
+      "score_type": "mean_absdiff_gray_0_255",
+      "label": "suspected defect"
+    },
+    {
+      "bbox": [
+        422,
+        445,
+        434,
+        466
+      ],
+      "area_px": 252,
+      "direction": "brighter",
+      "score": 128.861,
+      "score_type": "mean_absdiff_gray_0_255",
+      "label": "suspected defect"
+    }
+  ],
+  "preprocess_ms": 14.5176,
+  "algorithm_ms": 2.736,
+  "artifacts": {
+    "reference": "reference.png",
+    "sample": "sample.png",
+    "diff": "diff.png",
+    "heatmap": "heatmap.png",
+    "mask": "mask.png",
+    "overlay": "overlay.png"
+  }
+}

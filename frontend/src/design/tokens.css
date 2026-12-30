@@ -1,0 +1,20 @@
+:root {
+  --paper:#f5f2eb; --ink:#202521; --deep:#111816;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px;
+  --mono:ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --serif:Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --quick:150ms; --panel:210ms; --chapter:600ms;
+}
+[data-theme=light] {
+  color-scheme:light; --bg:#f7f8f5; --canvas:#eef1ed; --surface:#fff; --text:var(--ink);
+  --line:#d8ded8; --sub:#565e57; --copper:#934d30; --tint:#f7ede6; --green:#30644f;
+  --danger:#9b382d; --review:#8b5a19; --border:#818c85;
+}
+[data-theme=dark] {
+  color-scheme:dark; --bg:#151b19; --surface:#1e2723; --canvas:#101614; --text:#eaefea;
+  --line:#35413c; --sub:#b1bfb6; --copper:#f1b186; --tint:#422e21; --green:#92d6b6;
+  --danger:#ff988c; --review:#f8ce81; --border:#899c92;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --quick:0ms; --panel:0ms; --chapter:0ms }
+}

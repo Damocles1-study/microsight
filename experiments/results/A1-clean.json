@@ -1,0 +1,50 @@
+{
+  "id": "9059312359bf49ca85b0dbe9fe7d2644",
+  "created_at": "2026-12-15T10:39:10.587135Z",
+  "engine_version": "absdiff-1.0",
+  "source_type": "synthetic",
+  "declared_seed": 2401,
+  "sha256": {
+    "reference": "16c6cfb4c56bc55d72dd2fca5eaa4c5021b2c8bff5414b92c530f57078715209",
+    "sample": "16c6cfb4c56bc55d72dd2fca5eaa4c5021b2c8bff5414b92c530f57078715209"
+  },
+  "width": 640,
+  "height": 640,
+  "coordinates": "sample px, top-left, x right y down, xyxy half-open",
+  "registration": "none",
+  "sample_to_reference": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "config": {
+    "threshold": 35,
+    "kernel": 3,
+    "min_area": 12
+  },
+  "verdict": "OK",
+  "reason": null,
+  "defects": [],
+  "preprocess_ms": 16.3321,
+  "algorithm_ms": 2.9896,
+  "artifacts": {
+    "reference": "reference.png",
+    "sample": "sample.png",
+    "diff": "diff.png",
+    "heatmap": "heatmap.png",
+    "mask": "mask.png",
+    "overlay": "overlay.png"
+  }
+}
